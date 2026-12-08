@@ -11,7 +11,11 @@ Anyone can check any address read-only (great for judges). Connect a wallet (Pha
 
 > Built for the CoinGecko API × Superteam **Long Tail** hackathon (Consumer track), Dec 2026. All code was written from 1 Dec 2026 onward.
 
-<!-- Add 2-4 screenshots/GIFs of the live app here, e.g. docs/screenshot-en.png -->
+Live demo: https://wallet-health-check-two.vercel.app
+
+![Summary: value on paper vs likely sellable vs at risk](docs/screenshot-summary.png)
+
+![Token table with risk flags](docs/screenshot-tokens.png)
 
 ## Who it's for
 
