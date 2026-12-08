@@ -1,7 +1,7 @@
 import "server-only";
 
 export const TOKEN_PROGRAM = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
-export const TOKEN_2022_PROGRAM = "TokenzQdBNbLqP5VEhdkAS6EPFLC9m6b5ZGkD1gJN3k";
+export const TOKEN_2022_PROGRAM = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb";
 
 export function rpcUrl(): string {
   // Tolerate copy-paste artefacts such as surrounding quotes or spaces.
