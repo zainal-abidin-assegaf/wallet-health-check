@@ -66,6 +66,7 @@ npm run dev                  # http://localhost:3000
 | --- | --- |
 | `CG_API_KEY` | Your CoinGecko API key (free Demo key works) |
 | `CG_API_PLAN` | `demo` for a Demo key, `pro` for Analyst/Lite/Pro keys |
+| `MAX_TOKENS` | Optional, default 300. Max token holdings priced per scan (protects API rate limits on spam-filled wallets) |
 | `RPC_URL` | Solana mainnet RPC URL. A free Helius/QuickNode/Triton URL is strongly recommended, because the public endpoint is rate limited |
 
 Try it: open `http://localhost:3000/?address=<any wallet>` (add `&lang=id` for Bahasa Indonesia).

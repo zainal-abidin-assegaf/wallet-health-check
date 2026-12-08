@@ -187,6 +187,7 @@ export default function App() {
             {reclaimMsg && <p className="notice">{reclaimMsg}</p>}
           </section>
 
+          {result.skippedTokens > 0 && <p className="notice small">{t.skipped(result.skippedTokens)}</p>}
           <section className="table-wrap">
             <table>
               <thead>

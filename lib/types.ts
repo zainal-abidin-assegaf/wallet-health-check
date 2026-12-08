@@ -23,4 +23,6 @@ export interface ScanResult {
   emptyAccounts: EmptyAccount[];
   reclaimableLamports: number;
   summary: Summary;
+  /** Funded token accounts not priced because the wallet exceeded MAX_TOKENS. */
+  skippedTokens: number;
 }

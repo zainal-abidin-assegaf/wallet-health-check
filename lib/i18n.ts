@@ -39,6 +39,7 @@ type Dict = {
   attribution: string;
   disclaimer: string;
   nativeSol: string;
+  skipped: (n: number) => string;
 };
 
 const en: Dict = {
@@ -92,6 +93,7 @@ const en: Dict = {
   attribution: "Data by CoinGecko API",
   disclaimer: "Not financial advice. Flags are heuristics based on market data and can be wrong.",
   nativeSol: "SOL (native)",
+  skipped: (n) => `This wallet has a very large number of tokens. ${n} more were not checked, to stay within API limits.`,
 };
 
 const id: Dict = {
@@ -146,6 +148,7 @@ const id: Dict = {
   attribution: "Data oleh CoinGecko API",
   disclaimer: "Bukan saran keuangan. Tanda risiko adalah perkiraan dari data pasar dan bisa keliru.",
   nativeSol: "SOL (asli)",
+  skipped: (n) => `Dompet ini punya sangat banyak token. ${n} token lainnya tidak dicek agar tetap dalam batas API.`,
 };
 
 export const dicts: Record<Lang, Dict> = { en, id };

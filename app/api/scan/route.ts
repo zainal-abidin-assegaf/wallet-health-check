@@ -17,7 +17,10 @@ export async function GET(req: Request) {
       getSolBalance(owner),
       getSolPrice(),
     ]);
-    const funded = accounts.filter((a) => a.amountRaw !== "0");
+    const allFunded = accounts.filter((a) => a.amountRaw !== "0");
+    // Very large (spam-filled) wallets would blow through API rate limits, so cap how many tokens are priced.
+    const maxTokens = Number(process.env.MAX_TOKENS ?? 300) || 300;
+    const funded = allFunded.slice(0, maxTokens);
     const markets = funded.length ? await getSolanaTokenMarkets(funded.map((a) => a.mint)) : new Map();
     const now = Math.floor(Date.now() / 1000);
 
@@ -48,6 +51,7 @@ export async function GET(req: Request) {
       emptyAccounts,
       reclaimableLamports: emptyAccounts.reduce((s, a) => s + a.lamports, 0),
       summary: summarize(holdings, solUsd),
+      skippedTokens: allFunded.length - funded.length,
     };
     return NextResponse.json(result);
   } catch (e) {
