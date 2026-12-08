@@ -4,7 +4,7 @@ import { parseTokensMulti, type TokenMarket } from "./risk";
 // Server-only CoinGecko client. The API key never reaches the browser.
 function config() {
   const plan = (process.env.CG_API_PLAN ?? "demo").toLowerCase() === "pro" ? "pro" : "demo";
-  const key = process.env.CG_API_KEY ?? "";
+  const key = (process.env.CG_API_KEY ?? "").trim().replace(/^["']|["']$/g, "");
   const c =
     plan === "pro"
       ? { base: "https://pro-api.coingecko.com/api/v3", header: "x-cg-pro-api-key", key, batch: 50 }
@@ -24,7 +24,12 @@ async function cg(path: string): Promise<unknown> {
   const c = config();
   const headers: Record<string, string> = { accept: "application/json" };
   if (c.key) headers[c.header] = c.key;
-  const res = await fetch(`${c.base}${path}`, { headers, next: { revalidate: 30 } });
+  let res: Response;
+  try {
+    res = await fetch(`${c.base}${path}`, { headers, next: { revalidate: 30 } });
+  } catch (e) {
+    throw new CoinGeckoError(502, `CoinGecko unreachable: ${(e as Error).message}`);
+  }
   if (!res.ok) {
     const body = await res.text().catch(() => "");
     throw new CoinGeckoError(res.status, `CoinGecko ${res.status} on ${path.split("?")[0]}: ${body.slice(0, 200)}`);

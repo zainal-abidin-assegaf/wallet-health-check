@@ -4,7 +4,9 @@ export const TOKEN_PROGRAM = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
 export const TOKEN_2022_PROGRAM = "TokenzQdBNbLqP5VEhdkAS6EPFLC9m6b5ZGkD1gJN3k";
 
 export function rpcUrl(): string {
-  return process.env.RPC_URL || "https://api.mainnet-beta.solana.com";
+  // Tolerate copy-paste artefacts such as surrounding quotes or spaces.
+  const v = (process.env.RPC_URL ?? "").trim().replace(/^["']|["']$/g, "");
+  return v || "https://api.mainnet-beta.solana.com";
 }
 
 export async function rpc<T>(method: string, params: unknown[]): Promise<T> {
@@ -14,7 +16,10 @@ export async function rpc<T>(method: string, params: unknown[]): Promise<T> {
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
     cache: "no-store",
   });
-  if (!res.ok) throw new Error(`Solana RPC ${res.status} on ${method}`);
+  if (!res.ok) {
+    const body = await res.text().catch(() => "");
+    throw new Error(`Solana RPC ${res.status} on ${method}: ${body.slice(0, 200)}`);
+  }
   const json = await res.json();
   if (json.error) throw new Error(`Solana RPC error on ${method}: ${json.error.message}`);
   return json.result as T;

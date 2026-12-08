@@ -51,11 +51,10 @@ export async function GET(req: Request) {
     };
     return NextResponse.json(result);
   } catch (e) {
-    const status = e instanceof CoinGeckoError ? (e.status === 429 ? 429 : 502) : 502;
-    console.error(e);
-    return NextResponse.json(
-      { error: e instanceof CoinGeckoError ? "coingecko_error" : "rpc_error", detail: String((e as Error).message) },
-      { status },
-    );
+    const isCg = e instanceof CoinGeckoError;
+    const status = isCg ? (e.status === 429 ? 429 : 502) : 502;
+    console.error("[scan] failed:", e);
+    const detail = String((e as Error).message).replace(/api[-_]?key=[^&\s]+/gi, "api-key=***").slice(0, 300);
+    return NextResponse.json({ error: isCg ? "coingecko_error" : "rpc_error", detail }, { status });
   }
 }

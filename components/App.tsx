@@ -18,6 +18,7 @@ export default function App() {
   const [result, setResult] = useState<ScanResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [errorDetail, setErrorDetail] = useState<string | null>(null);
   const [reclaimMsg, setReclaimMsg] = useState<string | null>(null);
   const [reclaiming, setReclaiming] = useState(false);
   const t = dicts[lang];
@@ -42,12 +43,14 @@ export default function App() {
   const scan = useCallback(async (owner: string) => {
     setLoading(true);
     setError(null);
+    setErrorDetail(null);
     setReclaimMsg(null);
     try {
       const res = await fetch(`/api/scan?owner=${encodeURIComponent(owner)}`);
       const json = await res.json();
       if (!res.ok) {
         setError(json.error ?? "network");
+        setErrorDetail(json.detail ?? null);
         setResult(null);
       } else {
         setResult(json);
@@ -147,6 +150,7 @@ export default function App() {
           <button className="primary" disabled={loading || !address.trim()}>{loading ? t.scanning : t.scan}</button>
         </form>
         {error && <p className="error">{t.errors[error] ?? error}</p>}
+        {errorDetail && <p className="muted small">{errorDetail}</p>}
       </section>
 
       {result && s && (
